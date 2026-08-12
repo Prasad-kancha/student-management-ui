@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
+
 import { ApiResponse } from '../models/api-response';
 import { Student } from '../models/student';
 import { StudentRequest } from '../models/StudentRequest';
@@ -16,6 +17,8 @@ export class StudentService {
   }
 
   getStudentById(id: number): Observable<ApiResponse<Student>> {
+    console.log('GET URL:', `${this.apiUrl}/${id}`);
+
     return this.http.get<ApiResponse<Student>>(`${this.apiUrl}/${id}`);
   }
 
@@ -26,6 +29,7 @@ export class StudentService {
   updateStudent(id: number, student: StudentRequest): Observable<ApiResponse<Student>> {
     return this.http.put<ApiResponse<Student>>(`${this.apiUrl}/${id}`, student);
   }
+
   deleteStudent(id: number): Observable<ApiResponse<void>> {
     return this.http.delete<ApiResponse<void>>(`${this.apiUrl}/${id}`);
   }

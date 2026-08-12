@@ -1,3 +1,32 @@
-<h1>Game</h1>
-
-<p>Game will be created here.</p>
+<div class="game-page">
+  <div class="game-card">
+    <div class="game-icon">🎮</div>
+    <h1>Number Guessing Game</h1>
+    <p class="subtitle">Guess a number between 1 and 10</p>
+    <div class="game-form">
+      <input
+        type="number"
+        [(ngModel)]="guess"
+        min="1"
+        max="10"
+        placeholder="Enter your guess"
+        [disabled]="gameOver"
+      />
+      <button type="button" class="guess-btn" (click)="checkGuess()" [disabled]="gameOver">
+        Guess
+      </button>
+    </div>
+    @if (message) {
+      <div class="game-message">
+        {{ message }}
+      </div>
+    }
+    <div class="attempts">
+      Attempts:
+      <strong>{{ attempts }}</strong>
+    </div>
+    @if (gameOver) {
+      <button type="button" class="reset-btn" (click)="resetGame()">Play Again</button>
+    }
+  </div>
+</div>

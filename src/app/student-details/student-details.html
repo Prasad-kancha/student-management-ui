@@ -1,116 +1,57 @@
-<div class="details-container">
+@if (student) {
+  <div class="student-details-card">
+    <div class="profile-header">
+      <div class="student-avatar">
+        {{ student.name.charAt(0).toUpperCase() }}
+      </div>
 
-  <h1>Student Details</h1>
+      <div class="profile-info">
+        <h2>{{ student.name }}</h2>
 
+        <p>Student #{{ student.id }}</p>
+      </div>
 
-  @if (isLoading) {
-
-    <div class="loading">
-      Loading student details...
+      <span class="status-badge"> ● Active </span>
     </div>
 
-  }
+    <div class="information-section">
+      <h3>Student Information</h3>
 
+      <div class="details-grid">
+        <div class="detail-item">
+          <span class="detail-label"> Student ID </span>
 
-  @if (errorMessage) {
+          <span class="detail-value id-value"> #{{ student.id }} </span>
+        </div>
 
-    <div class="error-message">
-      {{ errorMessage }}
+        <div class="detail-item">
+          <span class="detail-label"> Full Name </span>
+
+          <span class="detail-value">
+            {{ student.name }}
+          </span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label"> Course </span>
+
+          <span class="course-badge">
+            {{ student.course }}
+          </span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label"> Age </span>
+
+          <span class="detail-value"> {{ student.age }} years </span>
+        </div>
+      </div>
     </div>
 
-    <button
-      type="button"
-      class="back-btn"
-      (click)="goBack()">
+    <div class="actions">
+      <button type="button" class="back-btn" (click)="goBack()">← Back</button>
 
-      Back to Students
-
-    </button>
-
-  }
-
-
-  @if (student) {
-
-    <div class="student-card">
-
-      <div class="detail-row">
-
-        <span class="label">
-          ID
-        </span>
-
-        <span>
-          {{ student.id }}
-        </span>
-
-      </div>
-
-
-      <div class="detail-row">
-
-        <span class="label">
-          Name
-        </span>
-
-        <span>
-          {{ student.name }}
-        </span>
-
-      </div>
-
-
-      <div class="detail-row">
-
-        <span class="label">
-          Course
-        </span>
-
-        <span>
-          {{ student.course }}
-        </span>
-
-      </div>
-
-
-      <div class="detail-row">
-
-        <span class="label">
-          Age
-        </span>
-
-        <span>
-          {{ student.age }}
-        </span>
-
-      </div>
-
-
-      <div class="actions">
-
-        <button
-          type="button"
-          class="edit-btn"
-          (click)="editStudent()">
-
-          Edit Student
-
-        </button>
-
-
-        <button
-          type="button"
-          class="back-btn"
-          (click)="goBack()">
-
-          Back
-
-        </button>
-
-      </div>
-
+      <button type="button" class="edit-btn" (click)="editStudent()">✎ Edit Student</button>
     </div>
-
-  }
-
-</div>
+  </div>
+}

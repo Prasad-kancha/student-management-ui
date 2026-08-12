@@ -26,6 +26,7 @@ export const routes: Routes = [
   {
     path: 'student-details/:id',
     component: StudentDetails,
+    title:'Student Details'
   },
 
   {

@@ -22,15 +22,12 @@ export class StudentDetails implements OnInit {
   errorMessage = '';
 
   ngOnInit(): void {
-    console.log('Student Details component loaded');
-
     const id = this.route.snapshot.paramMap.get('id');
 
     console.log('Student Details ID:', id);
 
-    if (id === null) {
-      this.errorMessage = 'Student ID not found in URL.';
-
+    if (!id) {
+      this.errorMessage = 'Student ID not found.';
       return;
     }
 
@@ -38,7 +35,6 @@ export class StudentDetails implements OnInit {
 
     if (isNaN(studentId)) {
       this.errorMessage = 'Invalid student ID.';
-
       return;
     }
 
@@ -46,13 +42,14 @@ export class StudentDetails implements OnInit {
   }
 
   loadStudent(id: number): void {
-    console.log('Calling GET BY ID:', id);
-
     this.isLoading = true;
+    this.errorMessage = '';
+
+    console.log('Calling GET BY ID:', id);
 
     this.studentService.getStudentById(id).subscribe({
       next: (response) => {
-        console.log('Student Details API Response:', response);
+        console.log('Student Details Response:', response);
 
         this.student = response.data;
 
@@ -60,11 +57,13 @@ export class StudentDetails implements OnInit {
       },
 
       error: (error) => {
-        console.error('Student Details API Error:', error);
+        console.error('Student Details Error:', error);
+
+        this.student = null;
 
         this.isLoading = false;
 
-        this.errorMessage = 'Student not found.';
+        this.errorMessage = 'Unable to load student details.';
       },
     });
   }
