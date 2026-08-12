@@ -1,0 +1,109 @@
+.details-container {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.details-container h1 {
+  margin-bottom: 25px;
+}
+
+
+/* Student Card */
+
+.student-card {
+  background: white;
+
+  padding: 30px;
+
+  border-radius: 10px;
+
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+
+/* Details */
+
+.detail-row {
+  display: flex;
+
+  justify-content: space-between;
+
+  padding: 15px 0;
+
+  border-bottom: 1px solid #ddd;
+
+  font-size: 17px;
+}
+
+.label {
+  font-weight: bold;
+}
+
+
+/* Buttons */
+
+.actions {
+  display: flex;
+
+  gap: 15px;
+
+  margin-top: 30px;
+}
+
+.actions button,
+.back-btn {
+  padding: 10px 18px;
+
+  border: none;
+
+  border-radius: 6px;
+
+  cursor: pointer;
+
+  font-size: 15px;
+}
+
+.edit-btn {
+  background: #007bff;
+
+  color: white;
+}
+
+.back-btn {
+  background: #6c757d;
+
+  color: white;
+}
+
+.actions button:hover,
+.back-btn:hover {
+  opacity: 0.85;
+}
+
+
+/* Loading */
+
+.loading {
+  padding: 20px;
+
+  text-align: center;
+
+  font-size: 18px;
+}
+
+
+/* Error */
+
+.error-message {
+  padding: 15px;
+
+  margin-bottom: 15px;
+
+  background: #f8d7da;
+
+  color: #842029;
+
+  border-radius: 6px;
+}

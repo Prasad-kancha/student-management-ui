@@ -1,0 +1,239 @@
+@if (isLoading) {
+  <div class="loading-container">
+    <div class="loader"></div>
+    <p>Loading student data...</p>
+  </div>
+} @else {
+
+  <div class="dashboard-container">
+
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+      <div>
+        <h1>Dashboard</h1>
+        <p>Overview of your student management system</p>
+      </div>
+
+      <div class="dashboard-date">
+        <span>📅</span>
+        <span>Student Overview</span>
+      </div>
+    </div>
+
+
+    @if (students.length === 0) {
+
+      <!-- Empty State -->
+      <div class="empty-state">
+        <div class="empty-icon">🎓</div>
+
+        <h2>No Students Found</h2>
+
+        <p>
+          There are currently no students in the system.
+        </p>
+      </div>
+
+    } @else {
+
+      <!-- Statistics Cards -->
+      <div class="dashboard-cards">
+
+        <!-- Total Students -->
+        <div class="dashboard-card students-card">
+
+          <div class="card-top">
+            <div class="card-icon">
+              👨‍🎓
+            </div>
+
+            <span class="card-label">
+              Total
+            </span>
+          </div>
+
+          <h3>Total Students</h3>
+
+          <p class="card-number">
+            {{ totalStudents }}
+          </p>
+
+          <span class="card-description">
+            Students registered
+          </span>
+
+        </div>
+
+
+        <!-- Active Students -->
+        <div class="dashboard-card active-card">
+
+          <div class="card-top">
+            <div class="card-icon">
+              ✓
+            </div>
+
+            <span class="status-badge">
+              Active
+            </span>
+          </div>
+
+          <h3>Active Students</h3>
+
+          <p class="card-number">
+            {{ activeStudents }}
+          </p>
+
+          <span class="card-description">
+            Currently active
+          </span>
+
+        </div>
+
+
+        <!-- Total Courses -->
+        <div class="dashboard-card courses-card">
+
+          <div class="card-top">
+            <div class="card-icon">
+              📚
+            </div>
+
+            <span class="card-label">
+              Courses
+            </span>
+          </div>
+
+          <h3>Total Courses</h3>
+
+          <p class="card-number">
+            {{ totalCourses }}
+          </p>
+
+          <span class="card-description">
+            Available courses
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- Course Statistics -->
+      <div class="course-section">
+
+        <div class="section-header">
+
+          <div>
+            <h2>Students by Course</h2>
+
+            <p>
+              Distribution of students across courses
+            </p>
+          </div>
+
+          <div class="total-badge">
+            {{ totalStudents }} Students
+          </div>
+
+        </div>
+
+
+        @if (courseCounts.length > 0) {
+
+          <div class="table-wrapper">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th>Course</th>
+                  <th>Students</th>
+                  <th>Distribution</th>
+                </tr>
+
+              </thead>
+
+
+              <tbody>
+
+                @for (item of courseCounts; track item.course) {
+
+                  <tr>
+
+                    <td>
+                      <div class="course-name">
+
+                        <div class="course-dot"></div>
+
+                        <span>
+                          {{ item.course }}
+                        </span>
+
+                      </div>
+                    </td>
+
+
+                    <td>
+                      <span class="student-count">
+                        {{ item.count }}
+                      </span>
+                    </td>
+
+
+                    <td>
+
+                      <div class="progress-container">
+
+                        <div
+                          class="progress-bar"
+                          [style.width.%]="
+                            (item.count / totalStudents) * 100
+                          "
+                        ></div>
+
+                      </div>
+
+                    </td>
+
+                  </tr>
+
+                }
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        } @else {
+
+          <div class="no-data">
+            <div class="no-data-icon">📊</div>
+
+            <p>No student data available.</p>
+          </div>
+
+        }
+
+      </div>
+
+    }
+
+  </div>
+
+}
+
+
+@if (errorMessage) {
+
+  <div class="error-message">
+
+    <span>⚠️</span>
+
+    {{ errorMessage }}
+
+  </div>
+
+}

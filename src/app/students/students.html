@@ -1,0 +1,137 @@
+<div class="students-page">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1>Students</h1>
+      <p>Manage and view all registered students</p>
+    </div>
+
+    <a routerLink="/add-student" class="add-student-btn">
+      <span>+</span>
+      Add Student
+    </a>
+  </div>
+
+  <!-- Search & Filter -->
+  <div class="filters-card">
+    <div class="search-box">
+      <span class="search-icon">⌕</span>
+
+      <input
+        type="text"
+        [(ngModel)]="searchText"
+        (input)="searchStudents()"
+        placeholder="Search students by name or course..."
+      />
+    </div>
+
+    <div class="course-filter">
+      <label for="courseFilter"> Course </label>
+
+      <select id="courseFilter" [(ngModel)]="selectedCourse" (change)="filterStudents()">
+        <option value="All">All Courses</option>
+
+        <option value="Angular">Angular</option>
+
+        <option value="Java">Java</option>
+
+        <option value="Python">Python</option>
+
+        <option value="React">React</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Student Table -->
+  <div class="students-card">
+    <div class="table-header">
+      <div>
+        <h2>All Students</h2>
+
+        <p>{{ students.length }} students found</p>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+
+            <th>Student</th>
+
+            <th>Course</th>
+
+            <th>Age</th>
+
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @if (students.length > 0) {
+            @for (student of students; track student.id) {
+              <tr>
+                <!-- ID -->
+                <td>
+                  <span class="student-id"> #{{ student.id }} </span>
+                </td>
+
+                <!-- Student -->
+                <td>
+                  <div class="student-info">
+                    
+                    <div class="student-name">
+                      {{ student.name }}
+                    </div>
+                  </div>
+                </td>
+
+                <!-- Course -->
+                <td>
+                  <span class="course-badge">
+                    {{ student.course }}
+                  </span>
+                </td>
+
+                <!-- Age -->
+                <td>
+                  <span class="age-text">
+                    {{ student.age }}
+                  </span>
+                </td>
+
+                <!-- Actions -->
+                <td>
+                  <div class="action-buttons">
+                    <a [routerLink]="['/student-details', student.id]" class="view-btn"> View </a>
+
+                    <a [routerLink]="['/add-student', student.id]" class="edit-btn"> Edit </a>
+
+                    <button type="button" class="delete-btn" (click)="deleteStudent(student.id)">
+                      Delete
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          } @else {
+            <!-- Empty State -->
+
+            <tr>
+              <td colspan="5" class="empty-cell">
+                <div class="empty-state">
+                  <div class="empty-icon">🔍</div>
+
+                  <h3>No students found</h3>
+
+                  <p>Try changing your search or course filter.</p>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

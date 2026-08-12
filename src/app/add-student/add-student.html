@@ -1,0 +1,137 @@
+<div class="add-student-page">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1>
+        {{ isEditMode ? 'Update Student' : 'Add New Student' }}
+      </h1>
+
+      <p>
+        {{ isEditMode ? 'Update the student information below' : 'Create a new student record' }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Form Card -->
+  <div class="form-card">
+    <div class="form-card-header">
+      <div class="form-icon">🎓</div>
+
+      <div>
+        <h2>Student Information</h2>
+
+        <p>Enter the student's details</p>
+      </div>
+    </div>
+
+    <form #studentForm="ngForm" (ngSubmit)="addStudent()">
+      <!-- Name -->
+      <div class="form-group">
+        <label for="name">
+          Full Name
+          <span>*</span>
+        </label>
+
+        <input
+          id="name"
+          type="text"
+          name="name"
+          [(ngModel)]="student.name"
+          required
+          minlength="2"
+          #name="ngModel"
+          placeholder="Enter student name"
+          [class.input-error]="name.invalid && name.touched"
+        />
+
+        @if (name.invalid && name.touched) {
+          <div class="error-message">
+            @if (name.errors?.['required']) {
+              <small> Name is required. </small>
+            }
+
+            @if (name.errors?.['minlength']) {
+              <small> Name must contain at least 2 characters. </small>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Course -->
+      <div class="form-group">
+        <label for="course">
+          Course
+          <span>*</span>
+        </label>
+
+        <input
+          id="course"
+          type="text"
+          name="course"
+          [(ngModel)]="student.course"
+          required
+          #course="ngModel"
+          placeholder="Enter course"
+          [class.input-error]="course.invalid && course.touched"
+        />
+
+        @if (course.invalid && course.touched) {
+          <div class="error-message">
+            @if (course.errors?.['required']) {
+              <small> Course is required. </small>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Age -->
+      <div class="form-group">
+        <label for="age">
+          Age
+          <span>*</span>
+        </label>
+
+        <input
+          id="age"
+          type="number"
+          name="age"
+          [(ngModel)]="student.age"
+          required
+          min="18"
+          max="100"
+          #age="ngModel"
+          placeholder="Enter age"
+          [class.input-error]="age.invalid && age.touched"
+        />
+
+        @if (age.invalid && age.touched) {
+          <div class="error-message">
+            @if (age.errors?.['required']) {
+              <small> Age is required. </small>
+            }
+
+            @if (age.errors?.['min']) {
+              <small> Age must be at least 18. </small>
+            }
+
+            @if (age.errors?.['max']) {
+              <small> Age cannot be greater than 100. </small>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Required Fields -->
+      <p class="required-note"><span>*</span> Required fields</p>
+
+      <!-- Buttons -->
+      <div class="form-actions">
+        <button type="button" class="cancel-btn"  (click)="cancel()">Cancel</button>
+
+        <button type="submit" class="submit-btn" [disabled]="studentForm.invalid">
+          {{ isEditMode ? 'Update Student' : 'Add Student' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

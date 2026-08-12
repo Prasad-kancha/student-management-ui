@@ -1,0 +1,621 @@
+/* ================================
+   Dashboard Container
+================================ */
+
+.dashboard-container {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 45px 30px 60px;
+}
+
+
+/* ================================
+   Dashboard Header
+================================ */
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 35px;
+}
+
+.dashboard-header h1 {
+  margin: 0 0 8px;
+
+  font-size: 32px;
+  font-weight: 700;
+
+  color: #111827;
+}
+
+.dashboard-header p {
+  margin: 0;
+
+  color: #6b7280;
+  font-size: 15px;
+}
+
+.dashboard-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 16px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 8px;
+
+  color: #4b5563;
+
+  font-size: 14px;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+
+/* ================================
+   Dashboard Cards
+================================ */
+
+.dashboard-cards {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 22px;
+
+  margin-bottom: 30px;
+}
+
+
+.dashboard-card {
+  position: relative;
+
+  background: #ffffff;
+
+  padding: 25px;
+
+  border-radius: 14px;
+
+  border: 1px solid #e5e7eb;
+
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.05);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.dashboard-card:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+
+/* ================================
+   Card Top
+================================ */
+
+.card-top {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 20px;
+}
+
+
+.card-icon {
+  width: 46px;
+  height: 46px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  background: #eef2ff;
+
+  font-size: 21px;
+}
+
+
+.card-label {
+  font-size: 12px;
+
+  font-weight: 600;
+
+  color: #6b7280;
+
+  background: #f3f4f6;
+
+  padding: 5px 9px;
+
+  border-radius: 20px;
+}
+
+
+.status-badge {
+  font-size: 12px;
+
+  font-weight: 600;
+
+  color: #15803d;
+
+  background: #dcfce7;
+
+  padding: 5px 10px;
+
+  border-radius: 20px;
+}
+
+
+/* ================================
+   Card Content
+================================ */
+
+.dashboard-card h3 {
+  margin: 0 0 8px;
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  color: #6b7280;
+}
+
+
+.card-number {
+  margin: 0;
+
+  font-size: 34px;
+
+  font-weight: 700;
+
+  color: #111827;
+}
+
+
+.card-description {
+  display: block;
+
+  margin-top: 5px;
+
+  font-size: 12px;
+
+  color: #9ca3af;
+}
+
+
+/* ================================
+   Course Section
+================================ */
+
+.course-section {
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 14px;
+
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.05);
+
+  overflow: hidden;
+}
+
+
+/* ================================
+   Section Header
+================================ */
+
+.section-header {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 25px 28px;
+
+  border-bottom: 1px solid #e5e7eb;
+}
+
+
+.section-header h2 {
+  margin: 0 0 5px;
+
+  font-size: 19px;
+
+  font-weight: 650;
+
+  color: #111827;
+}
+
+
+.section-header p {
+  margin: 0;
+
+  font-size: 13px;
+
+  color: #6b7280;
+}
+
+
+.total-badge {
+  padding: 7px 13px;
+
+  background: #f3f4f6;
+
+  border-radius: 20px;
+
+  color: #4b5563;
+
+  font-size: 12px;
+
+  font-weight: 600;
+}
+
+
+/* ================================
+   Table
+================================ */
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+
+.course-section table {
+  width: 100%;
+
+  border-collapse: collapse;
+}
+
+
+.course-section th {
+  padding: 15px 28px;
+
+  text-align: left;
+
+  background: #f9fafb;
+
+  color: #6b7280;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.4px;
+}
+
+
+.course-section td {
+  padding: 17px 28px;
+
+  border-bottom: 1px solid #f0f1f3;
+
+  color: #374151;
+
+  font-size: 14px;
+}
+
+
+.course-section tbody tr {
+  transition: background 0.15s ease;
+}
+
+
+.course-section tbody tr:hover {
+  background: #f9fafb;
+}
+
+
+.course-section tbody tr:last-child td {
+  border-bottom: none;
+}
+
+
+/* ================================
+   Course Name
+================================ */
+
+.course-name {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  font-weight: 600;
+
+  color: #1f2937;
+}
+
+
+.course-dot {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: #4f46e5;
+}
+
+
+/* ================================
+   Student Count
+================================ */
+
+.student-count {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 32px;
+
+  padding: 5px 9px;
+
+  border-radius: 6px;
+
+  background: #eef2ff;
+
+  color: #4338ca;
+
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+
+/* ================================
+   Progress Bar
+================================ */
+
+.progress-container {
+  width: 100%;
+
+  max-width: 300px;
+
+  height: 7px;
+
+  background: #eef0f3;
+
+  border-radius: 10px;
+
+  overflow: hidden;
+}
+
+
+.progress-bar {
+  height: 100%;
+
+  background: #4f46e5;
+
+  border-radius: 10px;
+
+  transition: width 0.4s ease;
+}
+
+
+/* ================================
+   Loading
+================================ */
+
+.loading-container {
+  min-height: 400px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  color: #6b7280;
+}
+
+
+.loading-container p {
+  margin-top: 15px;
+
+  font-size: 14px;
+}
+
+
+.loader {
+  width: 38px;
+  height: 38px;
+
+  border: 4px solid #e5e7eb;
+
+  border-top-color: #4f46e5;
+
+  border-radius: 50%;
+
+  animation: spin 0.8s linear infinite;
+}
+
+
+@keyframes spin {
+
+  to {
+    transform: rotate(360deg);
+  }
+
+}
+
+
+/* ================================
+   Empty State
+================================ */
+
+.empty-state {
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 14px;
+
+  padding: 70px 30px;
+
+  text-align: center;
+
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+
+.empty-icon {
+  font-size: 42px;
+
+  margin-bottom: 15px;
+}
+
+
+.empty-state h2 {
+  margin: 0 0 8px;
+
+  color: #111827;
+}
+
+
+.empty-state p {
+  margin: 0;
+
+  color: #6b7280;
+
+  font-size: 14px;
+}
+
+
+/* ================================
+   No Data
+================================ */
+
+.no-data {
+  padding: 50px;
+
+  text-align: center;
+
+  color: #6b7280;
+}
+
+
+.no-data-icon {
+  font-size: 35px;
+
+  margin-bottom: 10px;
+}
+
+
+.no-data p {
+  margin: 0;
+
+  font-size: 14px;
+}
+
+
+/* ================================
+   Error
+================================ */
+
+.error-message {
+  position: fixed;
+
+  bottom: 25px;
+  right: 25px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 14px 18px;
+
+  background: #fef2f2;
+
+  color: #b91c1c;
+
+  border: 1px solid #fecaca;
+
+  border-radius: 8px;
+
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.1);
+
+  font-size: 14px;
+
+  z-index: 1000;
+}
+
+
+/* ================================
+   Responsive
+================================ */
+
+@media (max-width: 900px) {
+
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-header {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 15px;
+  }
+
+}
+
+
+@media (max-width: 600px) {
+
+  .dashboard-container {
+    padding: 25px 15px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 26px;
+  }
+
+  .section-header {
+    padding: 20px;
+
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 12px;
+  }
+
+  .course-section th,
+  .course-section td {
+    padding: 13px 15px;
+  }
+
+  .progress-container {
+    min-width: 120px;
+  }
+
+}

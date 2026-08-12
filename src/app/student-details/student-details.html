@@ -1,0 +1,116 @@
+<div class="details-container">
+
+  <h1>Student Details</h1>
+
+
+  @if (isLoading) {
+
+    <div class="loading">
+      Loading student details...
+    </div>
+
+  }
+
+
+  @if (errorMessage) {
+
+    <div class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <button
+      type="button"
+      class="back-btn"
+      (click)="goBack()">
+
+      Back to Students
+
+    </button>
+
+  }
+
+
+  @if (student) {
+
+    <div class="student-card">
+
+      <div class="detail-row">
+
+        <span class="label">
+          ID
+        </span>
+
+        <span>
+          {{ student.id }}
+        </span>
+
+      </div>
+
+
+      <div class="detail-row">
+
+        <span class="label">
+          Name
+        </span>
+
+        <span>
+          {{ student.name }}
+        </span>
+
+      </div>
+
+
+      <div class="detail-row">
+
+        <span class="label">
+          Course
+        </span>
+
+        <span>
+          {{ student.course }}
+        </span>
+
+      </div>
+
+
+      <div class="detail-row">
+
+        <span class="label">
+          Age
+        </span>
+
+        <span>
+          {{ student.age }}
+        </span>
+
+      </div>
+
+
+      <div class="actions">
+
+        <button
+          type="button"
+          class="edit-btn"
+          (click)="editStudent()">
+
+          Edit Student
+
+        </button>
+
+
+        <button
+          type="button"
+          class="back-btn"
+          (click)="goBack()">
+
+          Back
+
+        </button>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>
